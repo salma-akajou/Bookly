@@ -1,2 +1,5 @@
-# Bookly
-Application web de gestion de bibliothèque
+# Bookly 📚
+
+**Slogan : Find. Read. Enjoy.**
+
+Bookly est une application web complète conçue pour permettre aux utilisateurs d’explorer, d’organiser et de gérer facilement leur bibliothèque personnelle. Elle offre une interface accueillante et intuitive où les utilisateurs peuvent parcourir les livres, effectuer des recherches et des filtres selon différents critères, et suivre leurs activités de lecture. L’application inclut également un tableau de bord administratif, permettant aux administrateurs de gérer la collection de livres, de superviser les utilisateurs et de suivre l’activité sur la plateforme. Avec des affichages de livres élégants, une navigation interactive et des espaces personnalisés pour les utilisateurs, Bookly allie fonctionnalité et accessibilité, offrant une expérience fluide et agréable tant pour les lecteurs que pour les gestionnaires de bibliothèque. L’application est conçue pour proposer une manière organisée, riche et plaisante de découvrir et gérer des livres sur une plateforme centralisée.
