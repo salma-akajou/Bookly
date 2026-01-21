@@ -14,6 +14,14 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                bookly: {
+                    green: '#9BC88D',
+                    pink: '#FFF5F5',
+                    black: '#0F172A',
+                    bg: '#FAF9F6',
+                }
+            }
         },
     },
 
