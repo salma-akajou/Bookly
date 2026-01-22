@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('author');
             $table->text('description')->nullable();
             $table->string('cover_image')->nullable();
-            $table->year('published_year')->nullable();
+            $table->integer('published_year')->nullable();
             $table->unsignedInteger('total_copies')->default(1);
             $table->unsignedInteger('available_copies')->default(1);
 
