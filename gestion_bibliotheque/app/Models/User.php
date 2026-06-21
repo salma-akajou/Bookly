@@ -45,4 +45,36 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Get the borrowings for the user.
+     */
+    public function borrowings(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Borrowing::class);
+    }
+
+    /**
+     * Get the favorites for the user.
+     */
+    public function favorites(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
+    /**
+     * Get the comments for the user.
+     */
+    public function comments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    /**
+     * The books that the user has favorited.
+     */
+    public function favoriteBooks(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Book::class, 'favorites');
+    }
 }
