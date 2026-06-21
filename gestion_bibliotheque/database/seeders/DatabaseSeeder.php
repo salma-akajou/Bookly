@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             BorrowingSeeder::class,
             FavoriteSeeder::class,
             CommentSeeder::class,
+            SettingSeeder::class,
         ]);
     }
 }

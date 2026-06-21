@@ -1,29 +1,38 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
 
+
 /** @type {import('tailwindcss').Config} */
 export default {
     content: [
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
         './resources/views/**/*.blade.php',
+        './app/**/*.php',
+        './node_modules/preline/dist/*.js',
     ],
+
+
 
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Plus Jakarta Sans', 'Inter', ...defaultTheme.fontFamily.sans],
             },
             colors: {
                 bookly: {
-                    green: '#9BC88D',
-                    pink: '#FFF5F5',
+                    olive: '#B5C99A',
+                    pink: '#FFE5EC',
                     black: '#0F172A',
-                    bg: '#FAF9F6',
+                    bg: '#FFFFFF',
+                    gray: '#F0F2F5',
                 }
             }
         },
     },
 
-    plugins: [forms],
+    plugins: [
+        forms,
+        require('preline/plugin'),
+    ],
 };

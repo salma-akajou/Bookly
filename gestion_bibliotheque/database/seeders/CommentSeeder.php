@@ -21,6 +21,8 @@ class CommentSeeder extends Seeder
                     "user_id" => $data[0],
                     "book_id" => $data[1],
                     "content" => $data[2],
+                    "rating" => $data[3],
+                    "is_approved" => $data[4],
                 ]);
             }
             $firstline = false;

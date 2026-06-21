@@ -1,3 +1,42 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@keyframes float-blob-1 {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(70px, -50px) scale(1.15);
+    }
+    66% {
+        transform: translate(-50px, 50px) scale(0.9);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+@keyframes float-blob-2 {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    50% {
+        transform: translate(-80px, 60px) scale(1.2);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+.animate-blob-1 {
+    animation: float-blob-1 12s infinite ease-in-out;
+    will-change: transform;
+}
+
+.animate-blob-2 {
+    animation: float-blob-2 15s infinite ease-in-out;
+    will-change: transform;
+}
+
+

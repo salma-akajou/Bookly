@@ -14,6 +14,12 @@ class Comment extends Model
         'user_id',
         'book_id',
         'content',
+        'rating',
+        'is_approved',
+    ];
+
+    protected $casts = [
+        'is_approved' => 'boolean',
     ];
 
     /**

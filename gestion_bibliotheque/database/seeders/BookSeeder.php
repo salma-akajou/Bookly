@@ -12,6 +12,24 @@ class BookSeeder extends Seeder
      */
     public function run(): void
     {
+        // Ensure storage directory exists
+        if (!\Storage::disk('public')->exists('')) {
+            \Storage::disk('public')->makeDirectory('');
+        }
+
+        // Copy cover files from database/seeders/data/covers to storage/app/public
+        $sourcePath = base_path('database/seeders/data/covers');
+        if (is_dir($sourcePath)) {
+            $files = scandir($sourcePath);
+            foreach ($files as $file) {
+                if ($file !== '.' && $file !== '..') {
+                    $sourceFile = $sourcePath . '/' . $file;
+                    $destFile = storage_path('app/public/' . $file);
+                    copy($sourceFile, $destFile);
+                }
+            }
+        }
+
         $csvFile = fopen(base_path("database/seeders/data/books.csv"), "r");
         
         $firstline = true;

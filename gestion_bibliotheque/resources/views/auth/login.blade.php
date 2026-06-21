@@ -2,7 +2,7 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <div class="mb-8">
+    <div class="mb-5">
         <h2 class="text-2xl font-bold text-bookly-black">{{ __('Welcome back!') }}</h2>
         <p class="text-gray-500 text-sm mt-1">{{ __('Please enter your details to sign in.') }}</p>
     </div>
@@ -18,7 +18,7 @@
         </div>
 
         <!-- Password -->
-        <div class="mt-6">
+        <div class="mt-4">
             <x-input-label for="password" :value="__('Password')" class="text-gray-700 font-medium" />
 
             <x-text-input id="password" class="block mt-1 w-full"
@@ -30,7 +30,7 @@
         </div>
 
         <!-- Remember Me -->
-        <div class="flex items-center justify-between mt-6">
+        <div class="flex items-center justify-between mt-4">
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" type="checkbox" class="rounded-md border-gray-300 text-bookly-green shadow-sm focus:ring-bookly-green" name="remember">
                 <span class="ms-2 text-sm text-gray-500">{{ __('Remember me') }}</span>
@@ -43,13 +43,13 @@
             @endif
         </div>
 
-        <div class="mt-8">
+        <div class="mt-6">
             <x-primary-button class="w-full justify-center">
                 {{ __('Sign In') }}
             </x-primary-button>
         </div>
 
-        <div class="mt-8 text-center">
+        <div class="mt-6 text-center">
             <p class="text-sm text-gray-500">
                 {{ __("Don't have an account?") }}
                 <a href="{{ route('register') }}" class="text-bookly-green font-bold hover:underline">

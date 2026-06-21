@@ -16,6 +16,8 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('book_id')->constrained()->cascadeOnDelete();
             $table->text('content');
+            $table->unsignedTinyInteger('rating')->default(5);
+            $table->boolean('is_approved')->default(false);
             $table->timestamps();
         });
     }

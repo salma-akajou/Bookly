@@ -1,9 +1,9 @@
-user_id,book_id,content
-1,1,Great classic!
-2,3,Very thought provoking.
-3,7,Loved the world building.
-4,9,Changed my life.
-5,12,Scary stuff.
-6,15,My kids love it.
-1,4,Makes complex science accessible.
-2,8,Inspiring story.
+user_id,book_id,content,rating,is_approved
+1,1,Un grand classique de la littérature !,5,1
+2,3,Très inspirant et fait réfléchir sur notre société.,4,1
+3,7,J'ai adoré l'univers et la richesse de ce récit.,5,0
+4,9,Ce livre a littéralement changé ma façon de voir les choses.,5,1
+5,12,Vraiment effrayant mais extrêmement captivant.,4,0
+6,15,Mes enfants l'adorent ! Une histoire magnifique.,5,1
+1,4,Rend les concepts scientifiques complexes très accessibles.,5,0
+2,8,Une histoire inspirante et pleine d'espoir.,4,1
