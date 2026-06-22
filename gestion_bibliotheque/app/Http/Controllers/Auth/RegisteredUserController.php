@@ -43,8 +43,11 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
+        \Spatie\Permission\Models\Role::firstOrCreate(['name' => 'user']);
+        $user->assignRole('user');
+
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect('/');
     }
 }

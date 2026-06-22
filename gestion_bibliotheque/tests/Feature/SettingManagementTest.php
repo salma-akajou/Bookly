@@ -17,7 +17,7 @@ class SettingManagementTest extends TestCase
     {
         parent::setUp();
 
-        $this->admin = User::factory()->create([
+        $this->admin = $this->createAdmin([
             'email' => 'youssef.elamrani@gmail.com'
         ]);
 

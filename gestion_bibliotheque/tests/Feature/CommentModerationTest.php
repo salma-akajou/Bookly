@@ -22,7 +22,7 @@ class CommentModerationTest extends TestCase
     {
         parent::setUp();
 
-        $this->adminUser = User::factory()->create([
+        $this->adminUser = $this->createAdmin([
             'email_verified_at' => now(),
         ]);
 
@@ -39,7 +39,7 @@ class CommentModerationTest extends TestCase
             'available_copies' => 1,
         ]);
 
-        $this->commenter = User::factory()->create([
+        $this->commenter = $this->createUser([
             'name' => 'Jean Dupont',
             'email' => 'jean.dupont@example.com',
         ]);

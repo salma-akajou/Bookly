@@ -20,12 +20,12 @@ class UserManagementTest extends TestCase
         parent::setUp();
 
         // Create an admin user (seeded/setup similarly)
-        $this->admin = User::factory()->create([
+        $this->admin = $this->createAdmin([
             'email' => 'youssef.elamrani@gmail.com'
         ]);
 
         // Create standard readers
-        $this->reader = User::factory()->create([
+        $this->reader = $this->createUser([
             'name' => 'Fatima Zahra Benali',
             'email' => 'fatimazahra.benali@gmail.com'
         ]);
@@ -49,7 +49,7 @@ class UserManagementTest extends TestCase
     /** @test */
     public function admin_can_search_users()
     {
-        $otherReader = User::factory()->create([
+        $otherReader = $this->createUser([
             'name' => 'Omar Alaoui',
             'email' => 'omar.alaoui@gmail.com'
         ]);
@@ -97,7 +97,7 @@ class UserManagementTest extends TestCase
     /** @test */
     public function admin_can_delete_user_without_active_borrowings()
     {
-        $userToDelete = User::factory()->create();
+        $userToDelete = $this->createUser();
 
         $category = \App\Models\Category::create(['name' => 'Fiction', 'slug' => 'fiction']);
         $book = Book::create([
@@ -127,7 +127,7 @@ class UserManagementTest extends TestCase
     /** @test */
     public function admin_cannot_delete_user_with_active_borrowings()
     {
-        $userToDelete = User::factory()->create();
+        $userToDelete = $this->createUser();
         $category = \App\Models\Category::create(['name' => 'Fiction', 'slug' => 'fiction']);
         $book = Book::create([
             'title' => 'Test Book',
