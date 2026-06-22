@@ -22,7 +22,7 @@ class BorrowingManagementTest extends TestCase
     {
         parent::setUp();
 
-        $this->adminUser = User::factory()->create([
+        $this->adminUser = $this->createAdmin([
             'email_verified_at' => now(),
         ]);
 
@@ -54,7 +54,7 @@ class BorrowingManagementTest extends TestCase
 
     public function test_admin_can_approve_borrowing_when_stock_is_available(): void
     {
-        $borrower = User::factory()->create();
+        $borrower = $this->createUser();
         $borrowing = Borrowing::create([
             'user_id' => $borrower->id,
             'book_id' => $this->book->id,
@@ -83,7 +83,7 @@ class BorrowingManagementTest extends TestCase
             'available_copies' => 0,
         ]);
 
-        $borrower = User::factory()->create();
+        $borrower = $this->createUser();
         $borrowing = Borrowing::create([
             'user_id' => $borrower->id,
             'book_id' => $this->book->id,
@@ -105,7 +105,7 @@ class BorrowingManagementTest extends TestCase
 
     public function test_admin_can_register_book_return(): void
     {
-        $borrower = User::factory()->create();
+        $borrower = $this->createUser();
         $borrowing = Borrowing::create([
             'user_id' => $borrower->id,
             'book_id' => $this->book->id,
@@ -134,7 +134,7 @@ class BorrowingManagementTest extends TestCase
     {
         \Illuminate\Support\Facades\Mail::fake();
 
-        $borrower = User::factory()->create();
+        $borrower = $this->createUser();
         $borrowing = Borrowing::create([
             'user_id' => $borrower->id,
             'book_id' => $this->book->id,

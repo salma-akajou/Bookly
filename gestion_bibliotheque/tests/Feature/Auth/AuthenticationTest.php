@@ -19,7 +19,20 @@ class AuthenticationTest extends TestCase
 
     public function test_users_can_authenticate_using_the_login_screen(): void
     {
-        $user = User::factory()->create();
+        $user = $this->createUser();
+
+        $response = $this->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $this->assertAuthenticated();
+        $response->assertRedirect('/');
+    }
+
+    public function test_admin_can_authenticate_using_the_login_screen_and_redirects_to_dashboard(): void
+    {
+        $user = $this->createAdmin();
 
         $response = $this->post('/login', [
             'email' => $user->email,

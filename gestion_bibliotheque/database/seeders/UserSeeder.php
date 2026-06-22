@@ -18,11 +18,12 @@ class UserSeeder extends Seeder
         $firstline = true;
         while (($data = fgetcsv($csvFile, 2000, ",")) !== FALSE) {
             if (!$firstline) {
-                User::create([
+                $user = User::create([
                     "name" => $data[0],
                     "email" => $data[1],
                     "password" => Hash::make($data[2]),
                 ]);
+                $user->assignRole('user');
             }
             $firstline = false;
         }

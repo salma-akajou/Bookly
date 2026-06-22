@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\UserService;
 use Illuminate\Http\Request;
 
+// Controller for managing library users
 class UserController extends Controller
 {
     protected $service;

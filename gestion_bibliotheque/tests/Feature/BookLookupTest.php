@@ -21,7 +21,7 @@ class BookLookupTest extends TestCase
 
     public function test_authenticated_user_can_lookup_isbn_successfully(): void
     {
-        $user = User::factory()->create([
+        $user = $this->createAdmin([
             'email_verified_at' => now(),
         ]);
 
@@ -62,7 +62,7 @@ class BookLookupTest extends TestCase
 
     public function test_lookup_returns_404_if_not_found(): void
     {
-        $user = User::factory()->create([
+        $user = $this->createAdmin([
             'email_verified_at' => now(),
         ]);
 
@@ -71,7 +71,8 @@ class BookLookupTest extends TestCase
                 'kind' => 'books#volumes',
                 'totalItems' => 0,
                 'items' => []
-            ], 200)
+            ], 200),
+            'https://openlibrary.org/*' => Http::response([], 200)
         ]);
 
         $response = $this
@@ -85,7 +86,7 @@ class BookLookupTest extends TestCase
     {
         Storage::fake('public');
 
-        $user = User::factory()->create([
+        $user = $this->createAdmin([
             'email_verified_at' => now(),
         ]);
 

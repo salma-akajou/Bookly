@@ -5,20 +5,26 @@ use App\Http\Controllers\Admin\BookController as AdminBookController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\BorrowingController as AdminBorrowingController;
 use App\Http\Controllers\Admin\CommentController as AdminCommentController;
+// Manage library users
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
     if (auth()->check()) {
-        return redirect()->route('dashboard');
+        if (auth()->user()->hasRole('admin')) {
+            return redirect()->route('dashboard');
+        }
+        return view('welcome');
     }
     return redirect()->route('login');
 });
 
 Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])
-    ->middleware(['auth', 'verified'])
+    ->middleware(['auth', 'verified', 'role:admin'])
     ->name('dashboard');
 
-Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/notifications', [App\Http\Controllers\Admin\NotificationController::class, 'getLatest'])->name('notifications.latest');
     Route::get('/books/lookup/{isbn}', [AdminBookController::class, 'lookup'])->name('books.lookup');
     Route::resource('books', AdminBookController::class);
@@ -35,13 +41,13 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::delete('/comments/{comment}', [AdminCommentController::class, 'destroy'])->name('comments.destroy');
 
     // Users Management
-    Route::get('/users', [\App\Http\Controllers\Admin\UserController::class, 'index'])->name('users.index');
-    Route::get('/users/{user}/borrowings', [\App\Http\Controllers\Admin\UserController::class, 'borrowings'])->name('users.borrowings');
-    Route::delete('/users/{user}', [\App\Http\Controllers\Admin\UserController::class, 'destroy'])->name('users.destroy');
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::get('/users/{user}/borrowings', [AdminUserController::class, 'borrowings'])->name('users.borrowings');
+    Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
 
     // Library Settings
-    Route::get('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'edit'])->name('settings.edit');
-    Route::post('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
+    Route::get('/settings', [AdminSettingController::class, 'edit'])->name('settings.edit');
+    Route::post('/settings', [AdminSettingController::class, 'update'])->name('settings.update');
 });
 
 Route::middleware('auth')->group(function () {
